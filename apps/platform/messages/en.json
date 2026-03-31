@@ -1,0 +1,133 @@
+{
+  "nav": {
+    "features": "Features",
+    "pricing": "Pricing",
+    "docs": "Docs",
+    "login": "Log in",
+    "getStarted": "Get Started"
+  },
+  "hero": {
+    "badge": "Multi-tenant SaaS in minutes",
+    "title": "Ship your SaaS,",
+    "titleHighlight": "not your weekends.",
+    "description": "One codebase. Automatic provisioning. Isolated tenants. From checkout to deployed customer in 45 seconds.",
+    "cta": "Start building",
+    "ctaSecondary": "View on GitHub"
+  },
+  "features": {
+    "eyebrow": "Everything included",
+    "title": "Production-ready from day one",
+    "autoProvision": {
+      "title": "Auto-provisioning",
+      "description": "Customer pays → database created → app deployed → welcome email sent. Fully automatic in under 60 seconds."
+    },
+    "isolation": {
+      "title": "Complete isolation",
+      "description": "Each tenant gets their own database and deployment. No shared tables. No data leakage risk. Ever."
+    },
+    "stripe": {
+      "title": "Stripe billing",
+      "description": "Checkout, subscriptions, billing portal, webhooks — all wired up. Handle upgrades, downgrades, and cancellations."
+    },
+    "auth": {
+      "title": "JWT authentication",
+      "description": "Dual-token system with PBKDF2 hashing. Edge-compatible. No external auth service required."
+    },
+    "admin": {
+      "title": "Super-admin panel",
+      "description": "Monitor every tenant from one dashboard. Provisioning logs, stats, suspend/reactivate, retry failed steps."
+    },
+    "i18n": {
+      "title": "Multi-language",
+      "description": "next-intl baked in. FR/EN out of the box. Add any locale with a single JSON file."
+    }
+  },
+  "howItWorks": {
+    "eyebrow": "How it works",
+    "title": "Three steps to launch",
+    "step1": {
+      "title": "Configure",
+      "description": "Set your plans, connect Stripe, customize the tenant template to your product."
+    },
+    "step2": {
+      "title": "Deploy",
+      "description": "Push to Vercel. Your platform goes live with landing page, pricing, and checkout."
+    },
+    "step3": {
+      "title": "Scale",
+      "description": "Every customer who pays gets their own isolated app. Automatically. No ops required."
+    }
+  },
+  "pricing": {
+    "eyebrow": "Simple pricing",
+    "title": "Start free, scale with confidence",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "starter": {
+      "name": "Starter",
+      "price": "$29",
+      "period": "/month",
+      "description": "For individuals and small teams getting started.",
+      "features": ["Up to 5 users", "1 GB storage", "Email support", "Basic analytics"],
+      "cta": "Get started"
+    },
+    "pro": {
+      "name": "Pro",
+      "price": "$79",
+      "period": "/month",
+      "description": "For growing teams that need more power.",
+      "features": ["Up to 25 users", "10 GB storage", "Priority support", "Advanced analytics", "Custom domain", "API access"],
+      "cta": "Get started",
+      "badge": "Most popular"
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "price": "$199",
+      "period": "/month",
+      "description": "For organizations with advanced needs.",
+      "features": ["Unlimited users", "100 GB storage", "Dedicated support", "Full analytics suite", "Custom domain", "API access", "SSO / SAML", "SLA guarantee"],
+      "cta": "Contact sales"
+    }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Common questions",
+    "items": [
+      {
+        "q": "What does 'isolated tenant' mean?",
+        "a": "Each customer gets their own database and Vercel deployment. There is zero shared state between tenants — no risk of data leakage."
+      },
+      {
+        "q": "How long does provisioning take?",
+        "a": "From payment to live tenant: about 45 seconds. The bottleneck is Vercel's build queue. The database and user are created in under 5 seconds."
+      },
+      {
+        "q": "Can I customize the tenant template?",
+        "a": "Completely. The tenant template is a standard Next.js app. Change anything — routes, components, database schema. It's your code."
+      },
+      {
+        "q": "What if provisioning fails?",
+        "a": "Every step is logged. Failed steps can be retried from the super-admin panel. The system is designed to be idempotent — retrying is always safe."
+      },
+      {
+        "q": "Can tenants use their own domain?",
+        "a": "Yes — Phase 2 includes custom domain support. Tenants add a CNAME, Shipyard calls the Vercel API, and SSL is provisioned automatically."
+      },
+      {
+        "q": "Is this open source?",
+        "a": "Yes. Shipyard is MIT licensed. Fork it, modify it, ship it."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to ship?",
+    "description": "Stop building infrastructure. Start building your product.",
+    "button": "Start building now"
+  },
+  "footer": {
+    "product": "Product",
+    "resources": "Resources",
+    "legal": "Legal",
+    "copyright": "Shipyard. All rights reserved."
+  }
+}

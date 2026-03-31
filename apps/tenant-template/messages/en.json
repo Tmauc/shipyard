@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "settings": "Settings",
+    "auditLog": "Audit Log"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back",
+    "totalUsers": "Total Users",
+    "activeUsers": "Active Users",
+    "auditEvents": "Audit Events"
+  },
+  "users": {
+    "title": "Team Members",
+    "invite": "Invite user",
+    "email": "Email",
+    "role": "Role",
+    "status": "Status",
+    "lastLogin": "Last Login",
+    "actions": "Actions",
+    "inviteTitle": "Invite a team member",
+    "inviteDescription": "They will receive an email with login instructions.",
+    "roles": {
+      "admin": "Admin",
+      "member": "Member",
+      "viewer": "Viewer"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "branding": "Branding",
+    "general": "General",
+    "primaryColor": "Primary Color",
+    "fontFamily": "Font Family",
+    "logo": "Logo URL",
+    "save": "Save changes",
+    "saved": "Settings saved"
+  },
+  "auth": {
+    "login": "Sign in",
+    "logout": "Sign out",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "invalidCredentials": "Invalid email or password"
+  }
+}

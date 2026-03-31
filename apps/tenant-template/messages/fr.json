@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "users": "Utilisateurs",
+    "settings": "Paramètres",
+    "auditLog": "Journal d'audit"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "welcome": "Bienvenue",
+    "totalUsers": "Utilisateurs total",
+    "activeUsers": "Utilisateurs actifs",
+    "auditEvents": "Événements d'audit"
+  },
+  "users": {
+    "title": "Membres de l'équipe",
+    "invite": "Inviter un utilisateur",
+    "email": "Email",
+    "role": "Rôle",
+    "status": "Statut",
+    "lastLogin": "Dernière connexion",
+    "actions": "Actions",
+    "inviteTitle": "Inviter un membre",
+    "inviteDescription": "Il recevra un email avec les instructions de connexion.",
+    "roles": {
+      "admin": "Administrateur",
+      "member": "Membre",
+      "viewer": "Lecteur"
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "branding": "Marque",
+    "general": "Général",
+    "primaryColor": "Couleur primaire",
+    "fontFamily": "Police",
+    "logo": "URL du logo",
+    "save": "Enregistrer",
+    "saved": "Paramètres sauvegardés"
+  },
+  "auth": {
+    "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "email": "Email",
+    "password": "Mot de passe",
+    "forgotPassword": "Mot de passe oublié ?",
+    "invalidCredentials": "Email ou mot de passe invalide"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "nav": {
+    "features": "Fonctionnalités",
+    "pricing": "Tarifs",
+    "docs": "Docs",
+    "login": "Connexion",
+    "getStarted": "Commencer"
+  },
+  "hero": {
+    "badge": "SaaS multi-tenant en minutes",
+    "title": "Lancez votre SaaS,",
+    "titleHighlight": "pas vos week-ends.",
+    "description": "Un seul codebase. Provisionnement automatique. Tenants isolés. Du paiement au déploiement client en 45 secondes.",
+    "cta": "Commencer à construire",
+    "ctaSecondary": "Voir sur GitHub"
+  },
+  "features": {
+    "eyebrow": "Tout inclus",
+    "title": "Prêt pour la production dès le premier jour",
+    "autoProvision": {
+      "title": "Auto-provisionnement",
+      "description": "Le client paie → base de données créée → app déployée → email de bienvenue envoyé. Entièrement automatique en moins de 60 secondes."
+    },
+    "isolation": {
+      "title": "Isolation complète",
+      "description": "Chaque tenant a sa propre base de données et son propre déploiement. Aucune table partagée. Aucun risque de fuite de données."
+    },
+    "stripe": {
+      "title": "Facturation Stripe",
+      "description": "Checkout, abonnements, portail de facturation, webhooks — tout est câblé. Gérez les upgrades, downgrades et annulations."
+    },
+    "auth": {
+      "title": "Authentification JWT",
+      "description": "Système dual-token avec hachage PBKDF2. Compatible edge. Aucun service d'auth externe requis."
+    },
+    "admin": {
+      "title": "Panel super-admin",
+      "description": "Surveillez chaque tenant depuis un tableau de bord. Logs de provisionnement, stats, suspendre/réactiver, relancer les étapes en échec."
+    },
+    "i18n": {
+      "title": "Multi-langue",
+      "description": "next-intl intégré. FR/EN par défaut. Ajoutez n'importe quelle locale avec un seul fichier JSON."
+    }
+  },
+  "howItWorks": {
+    "eyebrow": "Comment ça marche",
+    "title": "Trois étapes pour lancer",
+    "step1": {
+      "title": "Configurer",
+      "description": "Définissez vos plans, connectez Stripe, personnalisez le template tenant selon votre produit."
+    },
+    "step2": {
+      "title": "Déployer",
+      "description": "Poussez sur Vercel. Votre plateforme est en ligne avec landing page, tarifs et checkout."
+    },
+    "step3": {
+      "title": "Scaler",
+      "description": "Chaque client qui paie obtient sa propre app isolée. Automatiquement. Aucune ops requise."
+    }
+  },
+  "pricing": {
+    "eyebrow": "Tarifs simples",
+    "title": "Commencez gratuitement, scalez avec confiance",
+    "monthly": "Mensuel",
+    "annual": "Annuel",
+    "starter": {
+      "name": "Starter",
+      "price": "29€",
+      "period": "/mois",
+      "description": "Pour les individus et petites équipes qui démarrent.",
+      "features": ["Jusqu'à 5 utilisateurs", "1 Go stockage", "Support email", "Analytics basiques"],
+      "cta": "Commencer"
+    },
+    "pro": {
+      "name": "Pro",
+      "price": "79€",
+      "period": "/mois",
+      "description": "Pour les équipes en croissance qui ont besoin de plus.",
+      "features": ["Jusqu'à 25 utilisateurs", "10 Go stockage", "Support prioritaire", "Analytics avancées", "Domaine personnalisé", "Accès API"],
+      "cta": "Commencer",
+      "badge": "Le plus populaire"
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "price": "199€",
+      "period": "/mois",
+      "description": "Pour les organisations avec des besoins avancés.",
+      "features": ["Utilisateurs illimités", "100 Go stockage", "Support dédié", "Suite analytics complète", "Domaine personnalisé", "Accès API", "SSO / SAML", "Garantie SLA"],
+      "cta": "Contacter les ventes"
+    }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions fréquentes",
+    "items": [
+      {
+        "q": "Que signifie 'tenant isolé' ?",
+        "a": "Chaque client obtient sa propre base de données et son propre déploiement Vercel. Il n'y a aucun état partagé entre les tenants — aucun risque de fuite de données."
+      },
+      {
+        "q": "Combien de temps prend le provisionnement ?",
+        "a": "Du paiement au tenant en ligne : environ 45 secondes. Le goulot d'étranglement est la file de build de Vercel. La base de données et l'utilisateur sont créés en moins de 5 secondes."
+      },
+      {
+        "q": "Puis-je personnaliser le template tenant ?",
+        "a": "Complètement. Le template tenant est une app Next.js standard. Changez tout — routes, composants, schéma de base de données. C'est votre code."
+      },
+      {
+        "q": "Que se passe-t-il si le provisionnement échoue ?",
+        "a": "Chaque étape est loguée. Les étapes en échec peuvent être relancées depuis le panel super-admin. Le système est idempotent — relancer est toujours safe."
+      },
+      {
+        "q": "Les tenants peuvent-ils utiliser leur propre domaine ?",
+        "a": "Oui — la Phase 2 inclut le support des domaines personnalisés. Les tenants ajoutent un CNAME, Shipyard appelle l'API Vercel, et le SSL est provisionné automatiquement."
+      },
+      {
+        "q": "Est-ce open source ?",
+        "a": "Oui. Shipyard est sous licence MIT. Forkez-le, modifiez-le, livrez-le."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Prêt à livrer ?",
+    "description": "Arrêtez de construire de l'infrastructure. Commencez à construire votre produit.",
+    "button": "Commencer maintenant"
+  },
+  "footer": {
+    "product": "Produit",
+    "resources": "Ressources",
+    "legal": "Mentions légales",
+    "copyright": "Shipyard. Tous droits réservés."
+  }
+}

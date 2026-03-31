@@ -1,0 +1,19 @@
+{
+  "name": "@shipyard/auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./jwt": "./src/jwt.ts",
+    "./password": "./src/password.ts",
+    "./session": "./src/session.ts",
+    "./middleware": "./src/middleware.ts"
+  },
+  "dependencies": {
+    "jose": "^6.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

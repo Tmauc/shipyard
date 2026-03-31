@@ -1,0 +1,23 @@
+{
+  "name": "@shipyard/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./platform": "./src/platform/schema.ts",
+    "./tenant": "./src/tenant/schema.ts",
+    "./client": "./src/client.ts"
+  },
+  "scripts": {
+    "db:push:platform": "drizzle-kit push --config=drizzle.platform.config.ts",
+    "db:push:tenant": "drizzle-kit push --config=drizzle.tenant.config.ts"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "drizzle-orm": "^0.45.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.0",
+    "typescript": "^5.8.0"
+  }
+}
