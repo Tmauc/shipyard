@@ -11,7 +11,7 @@
     "./middleware": "./src/middleware.ts"
   },
   "dependencies": {
-    "jose": "^6.0.0"
+    "jose": "^6.2.19"
   },
   "devDependencies": {
     "typescript": "^5.8.0"

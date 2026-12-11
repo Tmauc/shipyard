@@ -13,11 +13,11 @@
     "db:push:tenant": "drizzle-kit push --config=drizzle.tenant.config.ts"
   },
   "dependencies": {
-    "@libsql/client": "^0.14.0",
-    "drizzle-orm": "^0.45.0"
+    "@libsql/client": "^0.18.0",
+    "drizzle-orm": "^0.45.4"
   },
   "devDependencies": {
-    "drizzle-kit": "^0.31.0",
+    "drizzle-kit": "^0.31.11",
     "typescript": "^5.8.0"
   }
 }

@@ -8,7 +8,7 @@
     "./templates": "./src/templates/index.ts"
   },
   "dependencies": {
-    "resend": "^6.0.0"
+    "resend": "^6.41.0"
   },
   "devDependencies": {
     "typescript": "^5.8.0"
