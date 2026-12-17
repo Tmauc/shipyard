@@ -100,15 +100,15 @@ Each tenant is a fully isolated Vercel project with its own Turso database. No s
 | Styling | Tailwind CSS v4 |
 | i18n | next-intl |
 | Animations | GSAP + Three.js |
-| Package manager | pnpm (workspaces) |
+| Package manager | pnpm 12 (workspaces) |
 
 ---
 
 ## Quick start
 
 ### Prerequisites
-- Node.js 20+
-- pnpm 9+
+- Node.js 26 (exact version in `.nvmrc`)
+- pnpm 12.22.0: `npm install -g pnpm@12.22.0` (Node 26 no longer ships corepack)
 - Accounts: Turso, Vercel, Stripe, Resend
 
 ```bash
@@ -131,6 +131,10 @@ pnpm --filter platform dev
 ```
 
 Visit `http://localhost:3000`. The platform is running. See [Getting Started](docs/getting-started.md) for the full setup guide.
+
+### Install policy
+
+`pnpm-workspace.yaml` only accepts dependency versions published for at least 7 days and blocks every install script not set to `true` in `allowBuilds`. `npm install` is refused. See [Adding and updating dependencies](docs/getting-started.md#adding-and-updating-dependencies).
 
 ---
 
