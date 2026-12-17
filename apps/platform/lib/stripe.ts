@@ -1,12 +1,15 @@
 import Stripe from "stripe";
 
+// Sent on each request: the SDK types only accept its own latest version on the client.
+const REQUEST_OPTIONS: Stripe.RequestOptions = { apiVersion: "2025-02-24.acacia" };
+
 let stripeInstance: Stripe | null = null;
 
 export function getStripe(): Stripe {
   if (!stripeInstance) {
     const key = process.env.STRIPE_SECRET_KEY;
     if (!key) throw new Error("STRIPE_SECRET_KEY is required");
-    stripeInstance = new Stripe(key, { apiVersion: "2025-02-24.acacia" });
+    stripeInstance = new Stripe(key);
   }
   return stripeInstance;
 }
@@ -39,7 +42,7 @@ export async function createCheckoutSession(opts: {
       plan: opts.plan,
       email: opts.email,
     },
-  });
+  }, REQUEST_OPTIONS);
 
   if (!session.url) throw new Error("Stripe did not return a checkout URL");
   return session.url;
@@ -53,6 +56,6 @@ export async function createBillingPortalSession(
   const session = await stripe.billingPortal.sessions.create({
     customer: customerId,
     return_url: returnUrl,
-  });
+  }, REQUEST_OPTIONS);
   return session.url;
 }
