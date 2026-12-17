@@ -1,3 +1,19 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# Install policy: only versions published for at least 7 days, no unlisted install script.
+minimumReleaseAge: 10080 # 7 days, in minutes
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 43200 # 30 days, in minutes: only recent versions are checked
+blockExoticSubdeps: true
+strictDepBuilds: true
+dangerouslyAllowAllBuilds: false
+allowBuilds: # every dependency with an install script; true = script allowed to run
+  # Each ships its prebuilt binary as an optional dependency, so no script is needed.
+  "@parcel/watcher": false # only builds from source on request
+  "@swc/core": false # only checks that the native binding loads
+  esbuild: false # only replaces the JS launcher with the binary, for speed
+  sharp: false # only builds from source without a prebuilt binary

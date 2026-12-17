@@ -2,8 +2,8 @@
 
 ## Prerequisites
 
-- **Node.js** 20+
-- **pnpm** 9+ (`npm install -g pnpm`)
+- **Node.js** 26 (exact version in `.nvmrc`: `nvm install` or `fnm use --install-if-missing` once in the repo)
+- **pnpm** 12.22.0 (`npm install -g pnpm@12.22.0`; Node 26 no longer ships corepack). pnpm 9 and 10 cannot read the lockfile.
 - **Accounts** you'll need to create (all have free tiers):
   - [Turso](https://turso.tech) — database
   - [Vercel](https://vercel.com) — deployment
@@ -19,6 +19,16 @@ git clone https://github.com/Tmauc/shipyard.git my-saas
 cd my-saas
 pnpm install
 ```
+
+`npm install` fails on purpose (`EBADDEVENGINES`): this repo only supports pnpm.
+
+### Adding and updating dependencies
+
+The install policy lives in `pnpm-workspace.yaml`:
+
+- **Minimum age**: a version must have been published for at least 7 days.
+- **Install scripts**: blocked by default. The install fails when a new dependency has one; add it to `allowBuilds` with `false`, or `true` if it does not work without its script.
+- **Urgent security fix younger than 7 days**: add the exact `package@version` under `minimumReleaseAgeExclude` in the PR that bumps it, with a comment giving the date to remove it.
 
 ---
 
@@ -222,6 +232,8 @@ This runs the same `provisionTenant()` function but bypasses Stripe. Useful for 
 ```bash
 vercel --cwd apps/platform
 ```
+
+Vercel reads the pnpm version from `devEngines.packageManager` and the Node.js version from `engines.node`, both in the root `package.json`: no setting to change.
 
 Set all environment variables in the Vercel project settings. Use production values (not test mode) for Stripe.
 
