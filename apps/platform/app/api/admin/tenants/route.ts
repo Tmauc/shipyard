@@ -24,7 +24,6 @@ export async function GET(req: NextRequest) {
   const q = url.searchParams.get("q");
 
   const db = getPlatformDb();
-  let query = db.select().from(tenants);
 
   // Apply filters
   const conditions = [];

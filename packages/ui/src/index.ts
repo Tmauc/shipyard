@@ -1,7 +1,7 @@
-export { Button } from "./button.js";
-export { Input } from "./input.js";
-export { Card, CardHeader, CardTitle } from "./card.js";
-export { Badge } from "./badge.js";
+export { Button } from "./button";
+export { Input } from "./input";
+export { Card, CardHeader, CardTitle } from "./card";
+export { Badge } from "./badge";
 export {
   Table,
   TableHeader,
@@ -9,8 +9,8 @@ export {
   TableRow,
   TableHead,
   TableCell,
-} from "./table.js";
-export { Modal, ModalTitle } from "./modal.js";
-export { Select } from "./select.js";
-export { Spinner } from "./spinner.js";
-export { cn } from "./utils.js";
+} from "./table";
+export { Modal, ModalTitle } from "./modal";
+export { Select } from "./select";
+export { Spinner } from "./spinner";
+export { cn } from "./utils";

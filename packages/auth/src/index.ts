@@ -4,18 +4,18 @@ export {
   generateRefreshToken,
   hashToken,
   type TokenPayload,
-} from "./jwt.js";
+} from "./jwt";
 export {
   hashPassword,
   verifyPassword,
   generateTempPassword,
   generateSecret,
-} from "./password.js";
+} from "./password";
 export {
   getSession,
   setAccessCookie,
   setRefreshCookie,
   getRefreshToken,
   clearAuthCookies,
-} from "./session.js";
-export { withAuth } from "./middleware.js";
+} from "./session";
+export { withAuth } from "./middleware";

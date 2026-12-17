@@ -1,7 +1,7 @@
 import { drizzle } from "drizzle-orm/libsql";
 import { createClient, type Client } from "@libsql/client";
-import * as platformSchema from "./platform/schema.js";
-import * as tenantSchema from "./tenant/schema.js";
+import * as platformSchema from "./platform/schema";
+import * as tenantSchema from "./tenant/schema";
 
 // ─── Platform DB (singleton) ─────────────────────────────────────────
 let platformClient: Client | null = null;

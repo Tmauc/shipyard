@@ -1,2 +1,2 @@
-export { sendEmail, type SendEmailOptions } from "./client.js";
-export * from "./templates/index.js";
+export { sendEmail, type SendEmailOptions } from "./client";
+export * from "./templates/index";

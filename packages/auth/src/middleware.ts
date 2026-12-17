@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { verifyAccessToken, type TokenPayload } from "./jwt.js";
+import { verifyAccessToken, type TokenPayload } from "./jwt";
 
 type Role = "admin" | "member" | "viewer" | "super_admin";
 

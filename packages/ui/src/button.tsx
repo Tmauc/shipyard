@@ -1,4 +1,4 @@
-import { cn } from "./utils.js";
+import { cn } from "./utils";
 import { type ButtonHTMLAttributes, forwardRef } from "react";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";

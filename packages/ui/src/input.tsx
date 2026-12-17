@@ -1,4 +1,4 @@
-import { cn } from "./utils.js";
+import { cn } from "./utils";
 import { type InputHTMLAttributes, forwardRef } from "react";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {

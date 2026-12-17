@@ -1,4 +1,4 @@
-import { cn } from "./utils.js";
+import { cn } from "./utils";
 import { type HTMLAttributes, type TdHTMLAttributes, type ThHTMLAttributes } from "react";
 
 export function Table({

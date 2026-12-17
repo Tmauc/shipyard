@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
@@ -103,7 +104,7 @@ export default function LoginPage() {
         </div>
 
         <p className="mt-6 text-center text-xs text-text-dim">
-          <a href="/" className="hover:text-text-muted transition-colors">&larr; Back to home</a>
+          <Link href="/" className="hover:text-text-muted transition-colors">&larr; Back to home</Link>
         </p>
       </div>
     </div>
