@@ -1,4 +1,4 @@
-import { cn } from "./utils.js";
+import { cn } from "./utils";
 import { type SelectHTMLAttributes, forwardRef } from "react";
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {

@@ -1,4 +1,4 @@
-import { cn } from "./utils.js";
+import { cn } from "./utils";
 import { type HTMLAttributes, forwardRef } from "react";
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {

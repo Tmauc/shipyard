@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "./utils.js";
+import { cn } from "./utils";
 import { type HTMLAttributes, useEffect, useCallback } from "react";
 
 interface ModalProps extends HTMLAttributes<HTMLDivElement> {

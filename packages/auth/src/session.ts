@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { verifyAccessToken, type TokenPayload } from "./jwt.js";
+import { verifyAccessToken, type TokenPayload } from "./jwt";
 
 const ACCESS_COOKIE = "shipyard_access";
 const REFRESH_COOKIE = "shipyard_refresh";
