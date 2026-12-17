@@ -12,10 +12,10 @@
     "db:push": "drizzle-kit push --config=drizzle.config.ts"
   },
   "dependencies": {
-    "next": "^16.0.0",
+    "next": "^16.4.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "next-intl": "^4.0.0",
+    "next-intl": "^4.9.2",
     "@shipyard/db": "workspace:*",
     "@shipyard/auth": "workspace:*",
     "@shipyard/email": "workspace:*",
