@@ -34,6 +34,7 @@ export async function verifyAccessToken(
 ): Promise<TokenPayload | null> {
   try {
     const { payload } = await jwtVerify(token, getSecretKey(secret), {
+      algorithms: ["HS256"],
       issuer: ISSUER,
       audience: AUDIENCE,
     });

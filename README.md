@@ -130,6 +130,8 @@ pnpm --filter platform db:push
 pnpm --filter platform dev
 ```
 
+Run the smoke test suite against both built apps with `pnpm build && pnpm test` (uses Node's built-in test runner, local temp SQLite databases, and no external calls).
+
 Visit `http://localhost:3000`. The platform is running. See [Getting Started](docs/getting-started.md) for the full setup guide.
 
 ### Install policy

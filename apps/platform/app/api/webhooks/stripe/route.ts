@@ -29,23 +29,20 @@ export async function POST(req: NextRequest) {
 
   const db = getPlatformDb();
 
-  // Idempotency check
-  const existing = await db
-    .select()
-    .from(stripeEvents)
-    .where(eq(stripeEvents.id, event.id))
-    .limit(1);
+  // Atomically claim event before processing so concurrent deliveries run once.
+  const claimed = await db
+    .insert(stripeEvents)
+    .values({
+      id: event.id,
+      type: event.type,
+      processedAt: new Date().toISOString(),
+    })
+    .onConflictDoNothing()
+    .returning({ id: stripeEvents.id });
 
-  if (existing.length > 0) {
+  if (claimed.length === 0) {
     return NextResponse.json({ received: true, deduplicated: true });
   }
-
-  // Record event
-  await db.insert(stripeEvents).values({
-    id: event.id,
-    type: event.type,
-    processedAt: new Date().toISOString(),
-  });
 
   try {
     switch (event.type) {
@@ -126,6 +123,11 @@ export async function POST(req: NextRequest) {
       }
     }
   } catch (err) {
+    try {
+      await db.delete(stripeEvents).where(eq(stripeEvents.id, event.id));
+    } catch (cleanupErr) {
+      console.error(`[webhook] Failed to release event claim ${event.id}:`, cleanupErr);
+    }
     console.error(`[webhook] Error processing ${event.type}:`, err);
     return NextResponse.json({ error: "Processing failed" }, { status: 500 });
   }

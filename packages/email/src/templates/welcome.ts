@@ -1,3 +1,5 @@
+import { escapeHtml, sanitizeUrl } from "./escape";
+
 export interface WelcomeEmailData {
   name: string;
   loginUrl: string;
@@ -6,6 +8,10 @@ export interface WelcomeEmailData {
 }
 
 export function welcomeEmail(data: WelcomeEmailData): string {
+  const name = escapeHtml(data.name);
+  const plan = escapeHtml(data.plan);
+  const loginUrl = sanitizeUrl(data.loginUrl);
+  const tempPassword = escapeHtml(data.tempPassword);
   return `<!DOCTYPE html>
 <html>
 <head>
@@ -28,16 +34,16 @@ export function welcomeEmail(data: WelcomeEmailData): string {
 <body>
   <div class="container">
     <div class="logo">SHIPYARD</div>
-    <h1>Welcome aboard, ${data.name}</h1>
-    <p>Your ${data.plan} workspace is live and ready. Here are your credentials to get started:</p>
+    <h1>Welcome aboard, ${name}</h1>
+    <p>Your ${plan} workspace is live and ready. Here are your credentials to get started:</p>
     <div class="card">
       <label>Login URL</label>
-      <div class="value">${data.loginUrl}</div>
+      <div class="value">${loginUrl}</div>
       <label>Temporary Password</label>
-      <div class="value">${data.tempPassword}</div>
+      <div class="value">${tempPassword}</div>
     </div>
     <p>Please change your password after your first login.</p>
-    <a href="${data.loginUrl}" class="btn">Open your workspace</a>
+    <a href="${loginUrl}" class="btn">Open your workspace</a>
     <div class="footer">
       <p>This email was sent by Shipyard. If you didn't create this account, you can ignore this email.</p>
     </div>

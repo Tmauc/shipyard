@@ -1,7 +1,9 @@
+import { getSession } from "@shipyard/auth";
 import { getPlatformDb } from "@shipyard/db/client";
 import { tenants } from "@shipyard/db/platform";
 import { desc, eq, sql } from "drizzle-orm";
 import type { Tenant } from "@shipyard/db/platform";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +17,14 @@ const statusColors: Record<string, string> = {
 };
 
 export default async function AdminDashboard() {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) throw new Error("JWT_SECRET is required");
+
+  const session = await getSession(secret);
+  if (!session || session.role !== "super_admin") {
+    redirect("/login");
+  }
+
   const db = getPlatformDb();
 
   // Stats
