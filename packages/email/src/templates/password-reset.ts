@@ -1,3 +1,5 @@
+import { escapeHtml, sanitizeUrl } from "./escape";
+
 export interface PasswordResetEmailData {
   name: string;
   resetUrl: string;
@@ -5,6 +7,9 @@ export interface PasswordResetEmailData {
 }
 
 export function passwordResetEmail(data: PasswordResetEmailData): string {
+  const name = escapeHtml(data.name);
+  const resetUrlHref = sanitizeUrl(data.resetUrl);
+  const expiresIn = escapeHtml(data.expiresIn);
   return `<!DOCTYPE html>
 <html>
 <head>
@@ -24,9 +29,9 @@ export function passwordResetEmail(data: PasswordResetEmailData): string {
   <div class="container">
     <div class="logo">SHIPYARD</div>
     <h1>Reset your password</h1>
-    <p>Hey ${data.name}, we received a request to reset your password. Click below to choose a new one:</p>
-    <a href="${data.resetUrl}" class="btn">Reset password</a>
-    <p style="margin-top: 24px;">This link expires in ${data.expiresIn}. If you didn't request this, ignore this email.</p>
+    <p>Hey ${name}, we received a request to reset your password. Click below to choose a new one:</p>
+    <a href="${resetUrlHref}" class="btn">Reset password</a>
+    <p style="margin-top: 24px;">This link expires in ${expiresIn}. If you didn't request this, ignore this email.</p>
     <div class="footer">
       <p>This email was sent by Shipyard.</p>
     </div>

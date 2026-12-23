@@ -1,17 +1,30 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import { and, eq, isNull } from "drizzle-orm";
+import { clearAuthCookies, getRefreshToken, hashToken } from "@shipyard/auth";
+import { refreshTokens } from "@shipyard/db/tenant";
+import { getDb } from "@lib/db";
 
 export async function POST() {
-  const cookieStore = await cookies();
-  cookieStore.delete("shipyard_access");
-  cookieStore.delete("shipyard_refresh");
-  return NextResponse.json({ ok: true });
-}
+  const rawRefresh = await getRefreshToken();
+  await clearAuthCookies();
 
-// Also handle GET for simple link-based logout
-export async function GET() {
-  const cookieStore = await cookies();
-  cookieStore.delete("shipyard_access");
-  cookieStore.delete("shipyard_refresh");
-  return NextResponse.redirect(new URL("/login", process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001"));
+  if (rawRefresh) {
+    try {
+      await getDb()
+        .update(refreshTokens)
+        .set({ revokedAt: new Date().toISOString() })
+        .where(
+          and(
+            eq(refreshTokens.tokenHash, await hashToken(rawRefresh)),
+            isNull(refreshTokens.revokedAt)
+          )
+        );
+    } catch (err) {
+      // An answer, not a throw: a thrown error would lose the cleared cookies.
+      console.error("[logout] Failed to revoke the refresh token:", err);
+      return NextResponse.json({ error: "Token not revoked" }, { status: 500 });
+    }
+  }
+
+  return NextResponse.json({ ok: true });
 }

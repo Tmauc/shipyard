@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@lib/db";
 import { config } from "@shipyard/db/tenant";
+import { withAdmin } from "@lib/session";
 import { eq } from "drizzle-orm";
 
-export async function GET(req: NextRequest) {
+const ALLOWED_PATCH_KEYS = new Set(["branding"]);
+
+export const GET = withAdmin(async (req: NextRequest) => {
   const key = new URL(req.url).searchParams.get("key");
   const db = getDb();
 
@@ -22,31 +25,39 @@ export async function GET(req: NextRequest) {
     }
   }
   return NextResponse.json(configMap);
-}
+});
 
-export async function PATCH(req: NextRequest) {
-  const { key, value } = await req.json();
-  if (!key || value === undefined) {
-    return NextResponse.json({ error: "key and value required" }, { status: 400 });
+export const PATCH = withAdmin(async (req: NextRequest) => {
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+  }
+
+  const { key, value } = (body ?? {}) as Record<string, unknown>;
+  if (typeof key !== "string" || !ALLOWED_PATCH_KEYS.has(key) || value === undefined) {
+    return NextResponse.json({ error: "Valid key and value required" }, { status: 400 });
   }
 
   const db = getDb();
   const now = new Date().toISOString();
+  const serialized = typeof value === "string" ? value : JSON.stringify(value);
 
   // Upsert
   const existing = await db.select().from(config).where(eq(config.key, key)).limit(1);
   if (existing.length > 0) {
     await db
       .update(config)
-      .set({ value: typeof value === "string" ? value : JSON.stringify(value), updatedAt: now })
+      .set({ value: serialized, updatedAt: now })
       .where(eq(config.key, key));
   } else {
     await db.insert(config).values({
       key,
-      value: typeof value === "string" ? value : JSON.stringify(value),
+      value: serialized,
       updatedAt: now,
     });
   }
 
   return NextResponse.json({ ok: true });
-}
+});

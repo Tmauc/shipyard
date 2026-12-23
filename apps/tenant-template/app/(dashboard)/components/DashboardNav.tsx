@@ -58,6 +58,11 @@ export function DashboardNav({ role, email }: { role: string; email: string }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
 
+  async function handleLogout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    window.location.assign("/login");
+  }
+
   return (
     <aside className="w-56 shrink-0 border-r border-border-subtle bg-surface-0 flex flex-col">
       {/* Logo */}
@@ -93,12 +98,13 @@ export function DashboardNav({ role, email }: { role: string; email: string }) {
       {/* User footer */}
       <div className="px-4 py-3 border-t border-border-subtle">
         <p className="text-xs text-text-dim truncate">{email}</p>
-        <a
-          href="/api/auth/logout"
-          className="text-[11px] text-text-dim hover:text-text-muted transition-colors mt-1 inline-block"
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="text-[11px] text-text-dim hover:text-text-muted transition-colors mt-1 inline-block cursor-pointer"
         >
           {t("dashboard") === "Dashboard" ? "Sign out" : "Se déconnecter"}
-        </a>
+        </button>
       </div>
     </aside>
   );
