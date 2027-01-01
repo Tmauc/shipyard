@@ -11,7 +11,7 @@
     "./middleware": "./src/middleware.ts"
   },
   "dependencies": {
-    "jose": "^6.0.0"
+    "jose": "^6.3.1"
   },
   "peerDependencies": {
     "next": "^16.0.0"
