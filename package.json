@@ -11,7 +11,7 @@
     "clean": "turbo clean"
   },
   "devDependencies": {
-    "turbo": "^2.5.0",
+    "turbo": "^2.9.14",
     "typescript": "^5.8.0"
   },
   "packageManager": "pnpm@12.22.0",
